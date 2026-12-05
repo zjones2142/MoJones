@@ -48,20 +48,43 @@
 
       <div class="cal-card" id="calendar"></div>
     </section>
+
+    <section class="solo" id="dave-solo">
+      <h2 class="section-title">Dave Solo</h2>
+      <p class="section-sub">Acoustic sets for breweries, wineries and private events.</p>
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" poster="assets/gallery/live-03.jpg" src="assets/video/dave-solo.mp4#t=0.5"></video>
+      </div>
+      <button class="share-btn" type="button" data-share-url="https://mojones.live/dave-solo/">Share this video</button>
+    </section>
   </main>
 
   <!-- ========================== CONTACT ========================== -->
   <footer class="contact">
     <p class="eyebrow">Book the band</p>
-    <div class="contact-lines">
-      <a href="tel:+16364567426">
-        <span class="label">Call Steve</span>
-        (636) 456-7426
-      </a>
-      <a href="mailto:iamstephenjonesmusic@gmail.com">
-        <span class="label">Email</span>
-        iamstephenjonesmusic@gmail.com
-      </a>
+    <div class="contact-people">
+      <div class="contact-lines">
+        <p class="who">Steve</p>
+        <a href="tel:+16364567426">
+          <span class="label">Call</span>
+          (636) 456-7426
+        </a>
+        <a href="mailto:iamstephenjonesmusic@gmail.com">
+          <span class="label">Email</span>
+          iamstephenjonesmusic@gmail.com
+        </a>
+      </div>
+      <div class="contact-lines">
+        <p class="who">Dave</p>
+        <a href="tel:+13142837409">
+          <span class="label">Call</span>
+          (314) 283-7409
+        </a>
+        <a href="mailto:acousticdave21@gmail.com">
+          <span class="label">Email</span>
+          acousticdave21@gmail.com
+        </a>
+      </div>
     </div>
     <h2 class="section-title past-shows">Past Shows (18 months)</h2>
     <ul class="past-list">
@@ -88,11 +111,55 @@
       <li><span class="date">Feb 14, 2026</span> Cedar Lakes &middot; Wright City, MO</li>
       <!-- PAST-SHOWS:END -->
     </ul>
+    <section class="gallery" id="photos">
+      <h2 class="section-title">Photos</h2>
+      <p class="section-sub">The band out and about.</p>
+      <div class="gallery-grid">
+        <a href="assets/gallery/live-01.jpg"><img src="assets/gallery/thumbs/live-01.jpg" alt="MoJones photo 1" loading="lazy" /></a>
+        <a href="assets/gallery/live-02.jpg"><img src="assets/gallery/thumbs/live-02.jpg" alt="MoJones photo 2" loading="lazy" /></a>
+        <a href="assets/gallery/live-03.jpg"><img src="assets/gallery/thumbs/live-03.jpg" alt="MoJones photo 3" loading="lazy" /></a>
+        <a href="assets/gallery/live-04.jpg"><img src="assets/gallery/thumbs/live-04.jpg" alt="MoJones photo 4" loading="lazy" /></a>
+        <a href="assets/gallery/live-05.jpg"><img src="assets/gallery/thumbs/live-05.jpg" alt="MoJones photo 5" loading="lazy" /></a>
+        <a href="assets/gallery/live-06.jpg"><img src="assets/gallery/thumbs/live-06.jpg" alt="MoJones photo 6" loading="lazy" /></a>
+        <a href="assets/gallery/live-07.jpg"><img src="assets/gallery/thumbs/live-07.jpg" alt="MoJones photo 7" loading="lazy" /></a>
+        <a href="assets/gallery/live-08.jpg"><img src="assets/gallery/thumbs/live-08.jpg" alt="MoJones photo 8" loading="lazy" /></a>
+        <a href="assets/gallery/live-09.jpg"><img src="assets/gallery/thumbs/live-09.jpg" alt="MoJones photo 9" loading="lazy" /></a>
+        <a href="assets/gallery/live-10.jpg"><img src="assets/gallery/thumbs/live-10.jpg" alt="MoJones photo 10" loading="lazy" /></a>
+        <a href="assets/gallery/live-11.jpg"><img src="assets/gallery/thumbs/live-11.jpg" alt="MoJones photo 11" loading="lazy" /></a>
+        <a href="assets/gallery/live-12.jpg"><img src="assets/gallery/thumbs/live-12.jpg" alt="MoJones photo 12" loading="lazy" /></a>
+        <a href="assets/gallery/live-13.jpg"><img src="assets/gallery/thumbs/live-13.jpg" alt="MoJones photo 13" loading="lazy" /></a>
+        <a href="assets/gallery/live-14.jpg"><img src="assets/gallery/thumbs/live-14.jpg" alt="MoJones photo 14" loading="lazy" /></a>
+        <a href="assets/gallery/live-15.jpg"><img src="assets/gallery/thumbs/live-15.jpg" alt="MoJones photo 15" loading="lazy" /></a>
+        <a href="assets/gallery/live-16.jpg"><img src="assets/gallery/thumbs/live-16.jpg" alt="MoJones photo 16" loading="lazy" /></a>
+        <a href="assets/gallery/live-17.jpg"><img src="assets/gallery/thumbs/live-17.jpg" alt="MoJones photo 17" loading="lazy" /></a>
+        <a href="assets/gallery/live-18.jpg"><img src="assets/gallery/thumbs/live-18.jpg" alt="MoJones photo 18" loading="lazy" /></a>
+      </div>
+    </section>
     <p class="copyright">&copy; <span id="year"></span> MoJones &middot; St. Louis, MO</p>
   </footer>
 
+  <script src="share.js"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* ---- Photo gallery: click a photo to see it large ---- */
+    (function setupLightbox() {
+      const box = document.createElement("dialog");
+      box.className = "lightbox";
+      box.innerHTML = '<button aria-label="Close">&times;</button><img alt="" />';
+      document.body.appendChild(box);
+      const big = box.querySelector("img");
+      box.addEventListener("click", () => box.close());
+      document.querySelectorAll(".gallery-grid a").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          if (!box.showModal) return; // very old browsers just open the image
+          e.preventDefault();
+          big.src = a.href;
+          big.alt = a.querySelector("img").alt;
+          box.showModal();
+        });
+      });
+    })();
 
     /* =================================================================
        GOOGLE CALENDAR CONFIG

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dave Solo · MoJones</title>
+  <meta name="description" content="Dave Solo, acoustic sets from Dave of MoJones. To book, call (314) 283-7409 or email acousticdave21@gmail.com." />
+  <meta name="theme-color" content="#110d0b" />
+
+  <!-- Social preview (what shows when the link is texted or posted) -->
+  <meta property="og:type" content="video.other" />
+  <meta property="og:title" content="Dave Solo · MoJones" />
+  <meta property="og:description" content="Watch Dave play solo. Book: (314) 283-7409 · acousticdave21@gmail.com" />
+  <meta property="og:url" content="https://mojones.live/dave-solo/" />
+  <meta property="og:image" content="https://mojones.live/assets/gallery/live-03.jpg" />
+  <meta property="og:video" content="https://mojones.live/assets/video/dave-solo.mp4" />
+  <meta property="og:video:type" content="video/mp4" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23110d0b'/><text x='50' y='68' font-size='54' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%23e0a23b'>M</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="solo-page">
+
+  <main class="solo">
+    <a class="back-link" href="../">&larr; MoJones</a>
+    <h1 class="section-title">Dave Solo</h1>
+    <p class="section-sub">Acoustic sets for breweries, wineries and private events.</p>
+
+    <div class="video-frame">
+      <video controls playsinline preload="metadata" poster="../assets/gallery/live-03.jpg" src="../assets/video/dave-solo.mp4#t=0.5"></video>
+    </div>
+
+    <button class="share-btn" type="button" data-share-url="https://mojones.live/dave-solo/">Share this video</button>
+  </main>
+
+  <footer class="contact">
+    <p class="eyebrow">Book Dave</p>
+    <div class="contact-lines">
+      <a href="tel:+13142837409">
+        <span class="label">Call</span>
+        (314) 283-7409
+      </a>
+      <a href="mailto:acousticdave21@gmail.com">
+        <span class="label">Email</span>
+        acousticdave21@gmail.com
+      </a>
+    </div>
+    <p class="copyright">&copy; <span id="year"></span> MoJones &middot; St. Louis, MO</p>
+  </footer>
+
+  <script src="../share.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
