@@ -77,6 +77,7 @@ function cleanTitle(s) {
   return s
     .replace(/\s*\(?\d{1,2}(:\d{2})?\s*(am|pm)?\s*[-–]\s*\d{1,2}(:\d{2})?\s*(am|pm)?\)?\s*$/i, "")
     .replace(/\s*[-–]\s*/g, " - ")
+    .replace(/\s*,\s*/g, ", ")
     .replace(/\s+/g, " ")
     .trim();
 }
