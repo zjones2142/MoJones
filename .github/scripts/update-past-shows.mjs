@@ -5,7 +5,8 @@
 // What shows up on the site is the event title as typed in Google Calendar
 // (with any trailing time range like "6-9" or "1pm-4pm" removed), plus the
 // town from the event's location when the title doesn't already name it.
-// Cancelled events and anything still in the future are left out.
+// Cancelled events, anything still in the future, and anything older than
+// 18 months are left out.
 
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -95,9 +96,13 @@ function escapeHtml(s) {
 const res = await fetch(ICS_URL);
 if (!res.ok) throw new Error(`Calendar fetch failed: ${res.status}`);
 const now = new Date();
+// Only list shows from the last 18 months; older ones drop off.
+const MONTHS_BACK = 18;
+const cutoff = new Date(now);
+cutoff.setMonth(cutoff.getMonth() - MONTHS_BACK);
 
 const shows = parseEvents(await res.text())
-  .filter((e) => e.start && e.summary && e.status !== "CANCELLED" && e.start.date < now)
+  .filter((e) => e.start && e.summary && e.status !== "CANCELLED" && e.start.date < now && e.start.date >= cutoff)
   .sort((a, b) => b.start.date - a.start.date)
   .map((e) => {
     const title = cleanTitle(e.summary);
