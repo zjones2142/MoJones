@@ -206,6 +206,33 @@ a { color: inherit; }
   margin-bottom: 2px;
 }
 
+.contact .past-shows {
+  margin-top: 40px;
+  margin-bottom: 18px;
+}
+
+.past-list {
+  list-style: disc;
+  display: inline-block;
+  text-align: left;
+  padding-left: 1.2em;
+  color: var(--text);
+  font-size: 0.98rem;
+  line-height: 1.9;
+}
+.past-list li::marker { color: var(--gold); }
+.past-list .date {
+  display: inline-block;
+  min-width: 7.5em;
+  color: var(--gold-soft);
+  font-weight: 600;
+}
+@media (max-width: 520px) {
+  .past-list { line-height: 1.4; }
+  .past-list li { margin-bottom: 10px; }
+  .past-list .date { display: block; min-width: 0; }
+}
+
 .copyright {
   margin-top: 34px;
   font-size: 0.72rem;

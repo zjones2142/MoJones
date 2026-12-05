@@ -1,0 +1,29 @@
+name: Update past shows
+
+on:
+  schedule:
+    - cron: "0 10 * * *" # daily, 4-5 AM St. Louis time
+  workflow_dispatch: {}  # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node .github/scripts/update-past-shows.mjs
+      - name: Commit if the list changed
+        run: |
+          if git diff --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update past shows from Google Calendar"
+          git push
